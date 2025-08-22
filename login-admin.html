@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login - PickupClub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --preto: #000000;
+            --preto-cinza: #1A1A1A;
+            --branco: #FFFFFF;
+            --destaque: #FFD700;
+            --destaque-escuro: #D4AF37;
+            --cinza-escuro: #333333;
+            --cinza-medio: #666666;
+            --cinza-claro: #999999;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--branco);
+            background-color: var(--preto);
+            line-height: 1.6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 2rem;
+        }
+        
+        .login-container {
+            background-color: var(--preto-cinza);
+            border: 1px solid var(--destaque);
+            padding: 3rem;
+            width: 100%;
+            max-width: 450px;
+            text-align: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 2rem;
+        }
+        
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background-color: var(--destaque);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: var(--preto);
+            font-size: 1.5rem;
+        }
+        
+        .logo-text {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--branco);
+            letter-spacing: 2px;
+        }
+        
+        .admin-text {
+            font-size: 1rem;
+            color: var(--destaque);
+            margin-top: 5px;
+        }
+        
+        h2 {
+            color: var(--destaque);
+            margin-bottom: 2rem;
+            font-size: 1.5rem;
+            text-transform: uppercase;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+            text-align: left;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--cinza-claro);
+            font-size: 0.9rem;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 0.8rem;
+            background-color: var(--preto);
+            border: 1px solid var(--cinza-escuro);
+            color: var(--branco);
+            font-size: 1rem;
+        }
+        
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--destaque);
+        }
+        
+        .btn {
+            padding: 0.8rem 1.8rem;
+            border-radius: 0;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+            display: inline-block;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            cursor: pointer;
+            border: 2px solid transparent;
+            width: 100%;
+        }
+        
+        .btn-primary {
+            background-color: var(--destaque);
+            color: var(--preto);
+            border: 2px solid var(--destaque);
+        }
+        
+        .btn-primary:hover {
+            background-color: transparent;
+            color: var(--destaque);
+        }
+        
+        .back-link {
+            display: inline-block;
+            margin-top: 1.5rem;
+            color: var(--cinza-claro);
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+        
+        .back-link:hover {
+            color: var(--destaque);
+        }
+        
+        @media (max-width: 768px) {
+            .login-container {
+                padding: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="logo">
+            <div class="logo-icon">P</div>
+            <div>
+                <div class="logo-text">PICKUPCLUB</div>
+                <div class="admin-text">ADMIN</div>
+            </div>
+        </div>
+        
+        <h2>Acesso Administrativo</h2>
+        
+        <form id="adminLoginForm">
+            <div class="form-group">
+                <label for="adminEmail">E-mail Administrativo</label>
+                <input type="email" id="adminEmail" required placeholder="Seu e-mail administrativo">
+            </div>
+            <div class="form-group">
+                <label for="adminPassword">Senha</label>
+                <input type="password" id="adminPassword" required placeholder="Sua senha administrativa">
+            </div>
+            <button type="button" class="btn btn-primary" onclick="adminLogin()">Acessar Painel</button>
+        </form>
+        
+        <a href="index.html" class="back-link">Voltar para o site principal</a>
+    </div>
+
+    <script>
+        function adminLogin() {
+            const email = document.getElementById('adminEmail').value;
+            const password = document.getElementById('adminPassword').value;
+            
+            // Verificação básica (em um sistema real, isso seria feito no servidor)
+            if (email === 'admin@pickupclub.com' && password === 'admin123') {
+                localStorage.setItem('adminAuthenticated', 'true');
+                // CORREÇÃO AQUI: Redirecionar para o painel administrativo
+                window.location.href = 'admin-dashboard.html';
+            } else {
+                alert('E-mail ou senha administrativos incorretos!');
+            }
+        }
+        
+        // Permitir login com Enter
+        document.getElementById('adminPassword').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                adminLogin();
+            }
+        });
+        // ==================== SISTEMA DE AUTENTICAÇÃO ====================
+// Funções para gerenciar usuários
+function getUsers() {
+    return JSON.parse(localStorage.getItem('pickupclub_users')) || [];
+}
+
+function saveUsers(users) {
+    localStorage.setItem('pickupclub_users', JSON.stringify(users));
+}
+
+// Funções para sessão atual
+function getCurrentUser() {
+    return JSON.parse(localStorage.getItem('pickupclub_currentUser')) || null;
+}
+
+function setCurrentUser(user) {
+    localStorage.setItem('pickupclub_currentUser', JSON.stringify(user));
+}
+
+function isLoggedIn() {
+    return getCurrentUser() !== null;
+}
+
+function logout() {
+    localStorage.removeItem('pickupclub_currentUser');
+    window.location.href = 'index.html';
+}
+
+// Função para verificar se usuário é admin
+function isAdmin() {
+    const user = getCurrentUser();
+    return user && user.role === 'admin';
+}
+
+// Função de notificação
+function showNotification(message, type = 'success') {
+    // Remove notificação existente
+    const existingNotification = document.getElementById('global-notification');
+    if (existingNotification) {
+        existingNotification.remove();
+    }
+    
+    // Cria nova notificação
+    const notification = document.createElement('div');
+    notification.id = 'global-notification';
+    notification.style.cssText = `
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        padding: 15px 20px;
+        border-radius: 5px;
+        color: white;
+        z-index: 10000;
+        font-weight: 500;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        transition: all 0.3s ease;
+        max-width: 400px;
+    `;
+    
+    notification.style.backgroundColor = type === 'success' ? '#23d160' : '#ff3860';
+    notification.textContent = message;
+    
+    document.body.appendChild(notification);
+    
+    // Remove após 5 segundos
+    setTimeout(() => {
+        if (notification.parentNode) {
+            notification.style.opacity = '0';
+            setTimeout(() => notification.remove(), 300);
+        }
+    }, 5000);
+}
+
+// ==================== INICIALIZAÇÃO ====================
+// Criar usuários iniciais se não existirem
+function initializeAuth() {
+    const users = getUsers();
+    
+    if (users.length === 0) {
+        const initialUsers = [
+            {
+                id: 1,
+                name: "Administrador",
+                email: "admin@pickupclub.com",
+                password: "admin123", // Em sistema real, isso seria criptografado
+                role: "admin",
+                createdAt: new Date().toISOString()
+            },
+            {
+                id: 2, 
+                name: "Moderador",
+                email: "moderador@pickupclub.com", 
+                password: "moderator123",
+                role: "moderator",
+                createdAt: new Date().toISOString()
+            }
+        ];
+        
+        saveUsers(initialUsers);
+        console.log('Usuários iniciais criados!');
+    }
+}
+
+// Executar inicialização quando a página carregar
+document.addEventListener('DOMContentLoaded', function() {
+    initializeAuth();
+});
+    </script>
+    <script src="utils.js"></script>
+</body>
+</html>

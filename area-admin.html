@@ -1,0 +1,1537 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel Administrativo - PickupClub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --preto: #000000;
+            --preto-cinza: #1A1A1A;
+            --branco: #FFFFFF;
+            --destaque: #FFD700;
+            --destaque-escuro: #D4AF37;
+            --cinza-escuro: #333333;
+            --cinza-medio: #666666;
+            --cinza-claro: #999999;
+            --vermelho: #ff3860;
+            --verde: #23d160;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--branco);
+            background-color: var(--preto);
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: var(--preto);
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--cinza-escuro);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background-color: var(--destaque);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: var(--preto);
+            font-size: 1.2rem;
+        }
+        
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--branco);
+            letter-spacing: 2px;
+        }
+        
+        .admin-text {
+            font-size: 0.8rem;
+            color: var(--destaque);
+            margin-top: 2px;
+        }
+        
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .user-welcome {
+            color: var(--cinza-claro);
+            font-size: 0.9rem;
+        }
+        
+        .btn {
+            padding: 0.6rem 1.5rem;
+            border-radius: 0;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+            display: inline-block;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+        
+        .btn-outline {
+            color: var(--branco);
+            border: 2px solid var(--branco);
+            background: transparent;
+        }
+        
+        .btn-outline:hover {
+            background-color: var(--branco);
+            color: var(--preto);
+        }
+        
+        .btn-primary {
+            background-color: var(--destaque);
+            color: var(--preto);
+            border: 2px solid var(--destaque);
+        }
+        
+        .btn-primary:hover {
+            background-color: transparent;
+            color: var(--destaque);
+        }
+        
+        /* Page Title */
+        .page-title {
+            text-align: center;
+            padding: 3rem 0;
+            background: linear-gradient(135deg, var(--preto-cinza) 0%, var(--preto) 100%);
+            border-bottom: 1px solid var(--cinza-escuro);
+        }
+        
+        .page-title h1 {
+            font-size: 2.5rem;
+            color: var(--destaque);
+            margin-bottom: 1rem;
+        }
+        
+        .page-title p {
+            color: var(--cinza-claro);
+            font-size: 1.1rem;
+        }
+        
+        /* Dashboard Styles */
+        .dashboard {
+            padding: 3rem 0;
+            background-color: var(--preto);
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+        
+        .stat-card {
+            background-color: var(--preto-cinza);
+            padding: 1.5rem;
+            border: 1px solid var(--cinza-escuro);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .stat-card i {
+            font-size: 2.5rem;
+            color: var(--destaque);
+            margin-bottom: 1rem;
+        }
+        
+        .stat-card h3 {
+            font-size: 2rem;
+            color: var(--branco);
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-card p {
+            color: var(--cinza-claro);
+            font-size: 0.9rem;
+        }
+        
+        .stat-card .refresh-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: none;
+            border: none;
+            color: var(--cinza-claro);
+            cursor: pointer;
+            font-size: 0.8rem;
+        }
+        
+        .stat-card .refresh-btn:hover {
+            color: var(--destaque);
+        }
+        
+        .dashboard-sections {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+        
+        .dashboard-section {
+            background-color: var(--preto-cinza);
+            padding: 1.5rem;
+            border: 1px solid var(--cinza-escuro);
+        }
+        
+        .dashboard-section h3 {
+            color: var(--destaque);
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+            border-bottom: 1px solid var(--cinza-escuro);
+            padding-bottom: 0.5rem;
+        }
+        
+        .action-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        
+        .action-button {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background-color: var(--preto);
+            border: 1px solid var(--cinza-escuro);
+            color: var(--branco);
+            text-decoration: none;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .action-button:hover {
+            border-color: var(--destaque);
+            color: var(--destaque);
+        }
+        
+        .action-button i {
+            font-size: 1.5rem;
+        }
+        
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            overflow-y: auto;
+            padding: 2rem 0;
+        }
+        
+        .modal-content {
+            background-color: var(--preto-cinza);
+            padding: 2rem;
+            border: 1px solid var(--cinza-escuro);
+            width: 90%;
+            max-width: 800px;
+            margin: auto;
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid var(--cinza-escuro);
+            padding-bottom: 1rem;
+        }
+        
+        .modal-header h2 {
+            color: var(--destaque);
+        }
+        
+        .close-modal {
+            background: none;
+            border: none;
+            color: var(--cinza-claro);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        .close-modal:hover {
+            color: var(--branco);
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--cinza-claro);
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            background-color: var(--preto);
+            border: 1px solid var(--cinza-escuro);
+            color: var(--branco);
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--destaque);
+        }
+        
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        
+        /* Form Sections */
+        .form-section {
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background-color: var(--preto);
+            border: 1px solid var(--cinza-escuro);
+        }
+        
+        .form-section h3 {
+            color: var(--destaque);
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--cinza-escuro);
+        }
+        
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .checkbox-group input {
+            width: auto;
+        }
+        
+        .checkbox-group label {
+            margin: 0;
+            color: var(--cinza-claro);
+            font-size: 0.9rem;
+        }
+        
+        /* Image Upload */
+        .image-upload {
+            border: 2px dashed var(--cinza-escuro);
+            padding: 2rem;
+            text-align: center;
+            margin-bottom: 1.5rem;
+            cursor: pointer;
+            transition: border-color 0.3s;
+        }
+        
+        .image-upload:hover {
+            border-color: var(--destaque);
+        }
+        
+        .image-upload i {
+            font-size: 3rem;
+            color: var(--cinza-claro);
+            margin-bottom: 1rem;
+        }
+        
+        .image-upload p {
+            color: var(--cinza-claro);
+            margin-bottom: 0.5rem;
+        }
+        
+        .image-upload small {
+            color: var(--cinza-medio);
+        }
+        
+        .uploaded-images {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        
+        .image-preview {
+            position: relative;
+            aspect-ratio: 4/3;
+            background-color: var(--preto);
+            border: 1px solid var(--cinza-escuro);
+            overflow: hidden;
+        }
+        
+        .image-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .remove-image {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            background-color: var(--vermelho);
+            color: white;
+            border: none;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 0.8rem;
+        }
+        
+        /* Notification */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 1rem 1.5rem;
+            border-radius: 4px;
+            color: white;
+            z-index: 3000;
+            opacity: 0;
+            transform: translateY(-20px);
+            transition: opacity 0.3s, transform 0.3s;
+        }
+        
+        .notification.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .notification.success {
+            background-color: var(--verde);
+        }
+        
+        .notification.error {
+            background-color: var(--vermelho);
+        }
+        
+        /* Loading */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,.3);
+            border-radius: 50%;
+            border-top-color: var(--destaque);
+            animation: spin 1s ease-in-out infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--preto-cinza);
+            padding: 3rem 0 2rem;
+            border-top: 1px solid var(--cinza-escuro);
+            margin-top: 3rem;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+        
+        .footer-column h3 {
+            color: var(--destaque);
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .footer-links a {
+            color: var(--cinza-claro);
+            text-decoration: none;
+            transition: color 0.3s;
+            font-weight: 300;
+        }
+        
+        .footer-links a:hover {
+            color: var(--destaque);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border: 1px solid var(--cinza-escuro);
+            border-radius: 50%;
+            color: var(--cinza-claro);
+            transition: all 0.3s;
+        }
+        
+        .social-links a:hover {
+            border-color: var(--destaque);
+            color: var(--destaque);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid var(--cinza-escuro);
+            color: var(--cinza-medio);
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .dashboard-sections {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .user-menu {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .social-links {
+                justify-content: center;
+            }
+            
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 1rem;
+            }
+            
+            .page-title h1 {
+                font-size: 2rem;
+            }
+            
+            .modal-content {
+                width: 95%;
+                padding: 1rem;
+            }
+            
+            .form-actions {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <div class="logo-icon">P</div>
+                <div>
+                    <div class="logo-text">PICKUPCLUB</div>
+                    <div class="admin-text">PAINEL ADMINISTRATIVO</div>
+                </div>
+            </div>
+            <div class="user-menu">
+                <span class="user-welcome">Bem-vindo, <strong id="adminName">Administrador</strong></span>
+                <a href="index.html" class="btn btn-outline">Voltar ao Site</a>
+                <button class="btn btn-primary" onclick="logout()">Sair</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Title -->
+    <section class="page-title">
+        <div class="container">
+            <h1>PAINEL ADMINISTRATIVO</h1>
+            <p>Gerencie sua concessionária de picapes premium</p>
+        </div>
+    </section>
+
+    <!-- Dashboard -->
+    <section class="dashboard">
+        <div class="container">
+            <!-- Estatísticas -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <button class="refresh-btn" onclick="loadStats()"><i class="fas fa-sync-alt"></i></button>
+                    <i class="fas fa-car"></i>
+                    <h3 id="totalVehicles">0</h3>
+                    <p>Veículos Cadastrados</p>
+                </div>
+                <div class="stat-card">
+                    <button class="refresh-btn" onclick="loadStats()"><i class="fas fa-sync-alt"></i></button>
+                    <i class="fas fa-users"></i>
+                    <h3 id="totalUsers">0</h3>
+                    <p>Clientes Cadastrados</p>
+                </div>
+                <div class="stat-card">
+                    <button class="refresh-btn" onclick="loadStats()"><i class="fas fa-sync-alt"></i></button>
+                    <i class="fas fa-file-contract"></i>
+                    <h3 id="totalSubscriptions">0</h3>
+                    <p>Assinaturas Ativas</p>
+                </div>
+                <div class="stat-card">
+                    <button class="refresh-btn" onclick="loadStats()"><i class="fas fa-sync-alt"></i></button>
+                    <i class="fas fa-handshake"></i>
+                    <h3 id="totalSales">0</h3>
+                    <p>Vendas este Mês</p>
+                </div>
+            </div>
+
+            <!-- Seções do Dashboard -->
+            <div class="dashboard-sections">
+                <div class="dashboard-section">
+                    <h3>Gerenciar Veículos</h3>
+                    <div class="action-buttons">
+                        <button class="action-button" onclick="showAddVehicleModal()">
+                            <i class="fas fa-plus"></i>
+                            <span>Adicionar Novo Veículo</span>
+                        </button>
+                        <button class="action-button" onclick="window.location.href='editar-veiculos.html'">
+    <i class="fas fa-edit"></i>
+    <span>Editar Veículos Existentes</span>
+</button>
+                        
+                        </button>
+                        <button class="action-button" onclick="window.open('modelos.html', '_blank')">
+                            <i class="fas fa-eye"></i>
+                            <span>Ver Catálogo Público</span>
+                        </button>
+                    </div>
+                    <div id="vehiclesTableContainer" style="margin-top:20px;"></div>
+                </div>
+
+                <div class="dashboard-section">
+                    <h3>Gerenciar Usuários</h3>
+                    <div class="action-buttons">
+                        <button class="action-button" onclick="showAddUserModal()">
+                            <i class="fas fa-user-plus"></i>
+                            <span>Adicionar Novo Usuário</span>
+                        </button>
+                        <button class="action-button" onclick="showEditUsers()">
+                            <i class="fas fa-user-edit"></i>
+                            <span>Gerenciar Usuários Existentes</span>
+                        </button>
+                        <button class="action-button" onclick="showUserReports()">
+                            <i class="fas fa-chart-bar"></i>
+                            <span>Relatórios de Usuários</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="dashboard-section">
+                    <h3>Assinaturas</h3>
+                    <div class="action-buttons">
+                        <button class="action-button" onclick="showSubscriptionPlans()">
+                            <i class="fas fa-money-bill-wave"></i>
+                            <span>Gerenciar Planos de Assinatura</span>
+                        </button>
+                        <button class="action-button" onclick="showActiveSubscriptions()">
+                            <i class="fas fa-file-invoice"></i>
+                            <span>Visualizar Assinaturas Ativas</span>
+                        </button>
+                        <button class="action-button" onclick="showPaymentHistory()">
+                            <i class="fas fa-history"></i>
+                            <span>Histórico de Pagamentos</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="dashboard-section">
+                    <h3>Configurações</h3>
+                    <div class="action-buttons">
+                        <button class="action-button" onclick="showSiteSettings()">
+                            <i class="fas fa-cog"></i>
+                            <span>Configurações do Site</span>
+                        </button>
+                        <button class="action-button" onclick="showSystemPreferences()">
+                            <i class="fas fa-sliders-h"></i>
+                            <span>Preferências do Sistema</span>
+                        </button>
+                        <button class="action-button" onclick="showSecuritySettings()">
+                            <i class="fas fa-shield-alt"></i>
+                            <span>Configurações de Segurança</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal para Adicionar Veículo -->
+    <div id="addVehicleModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Adicionar Novo Veículo</h2>
+                <button class="close-modal" onclick="closeModal('addVehicleModal')">&times;</button>
+            </div>
+            
+            <div id="vehicleNotification" class="notification"></div>
+            
+            <form id="vehicleForm">
+                <!-- Seção 1: Dados Básicos do Veículo -->
+                <div class="form-section">
+                    <h3>Dados Básicos do Veículo</h3>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="placa">Placa do Veículo</label>
+                            <input type="text" id="placa" placeholder="Ex: ABC1D23" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="marca">Marca</label>
+                            <select id="marca" required>
+                                <option value="">Escolha uma marca</option>
+                                <option value="ford">Ford</option>
+                                <option value="toyota">Toyota</option>
+                                <option value="chevrolet">Chevrolet</option>
+                                <option value="volkswagen">Volkswagen</option>
+                                <option value="ram">RAM</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="modelo">Modelo</label>
+                            <select id="modelo" required disabled>
+                                <option value="">Escolha um modelo</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="ano_modelo">Ano do Modelo</label>
+                            <select id="ano_modelo" required>
+                                <option value="">Escolha um ano</option>
+                                <!-- Os anos serão preenchidos via JavaScript -->
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="ano_fabricacao">Ano de Fabricação</label>
+                            <select id="ano_fabricacao" required>
+                                <option value="">Escolha um ano</option>
+                                <!-- Os anos serão preenchidos via JavaScript -->
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="versao">Versão</label>
+                            <select id="versao" required disabled>
+                                <option value="">Escolha uma versão</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="cor">Cor</label>
+                            <select id="cor" required>
+                                <option value="">Escolha uma cor</option>
+                                <option value="preto">Preto</option>
+                                <option value="branco">Branco</option>
+                                <option value="prata">Prata</option>
+                                <option value="cinza">Cinza</option>
+                                <option value="vermelho">Vermelho</option>
+                                <option value="azul">Azul</option>
+                                <option value="verde">Verde</option>
+                                <option value="amarelo">Amarelo</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="quilometragem">Quilometragem</label>
+                            <input type="number" id="quilometragem" placeholder="Ex: 45000" required>
+                        </div>
+                    </div>
+                    
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="nao_possui_placa">
+                        <label for="nao_possui_placa">Não possui a placa? Adicione os dados do seu veículo aqui</label>
+                    </div>
+                    
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="nao_divulgar_placa">
+                        <label for="nao_divulgar_placa">Não vamos divulgar sua placa! Ela será usada apenas para completar seu anúncio, de forma automática, e realizar verificações de segurança.</label>
+                    </div>
+                    
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="nao_editar">
+                        <label for="nao_editar">Não é possível editar os dados do veículo após criar o anúncio. Confirme os dados antes de continuar.</label>
+                    </div>
+                </div>
+                
+                <!-- Seção 2: Características e Detalhes -->
+                <div class="form-section">
+                    <h3>Características e Detalhes</h3>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="combustivel">Tipo de Combustível</label>
+                            <select id="combustivel" required>
+                                <option value="">Selecione o combustível</option>
+                                <option value="gasolina">Gasolina</option>
+                                <option value="etanol">Etanol</option>
+                                <option value="diesel">Diesel</option>
+                                <option value="flex">Flex</option>
+                                <option value="eletrico">Elétrico</option>
+                                <option value="hibrido">Híbrido</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="cambio">Tipo de Câmbio</label>
+                            <select id="cambio" required>
+                                <option value="">Selecione o câmbio</option>
+                                <option value="manual">Manual</option>
+                                <option value="automatico">Automático</option>
+                                <option value="automizado">Automizado</option>
+                                <option value="cvt">CVT</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="portas">Número de Portas</label>
+                            <select id="portas" required>
+                                <option value="">Selecione</option>
+                                <option value="2">2 Portas</option>
+                                <option value="4">4 Portas</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="direcao">Direção</label>
+                            <select id="direcao" required>
+                                <option value="">Selecione</option>
+                                <option value="mecanica">Mecânica</option>
+                                <option value="hidraulica">Hidráulica</option>
+                                <option value="eletrica">Elétrica</option>
+                                <option value="eletro_hidraulica">Eletro-hidráulica</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="carroceria">Tipo de Carroceria</label>
+                            <select id="carroceria" required>
+                                <option value="">Selecione</option>
+                                <option value="pickup">Pickup</option>
+                                <option value="suv">SUV</option>
+                                <option value="hatch">Hatch</option>
+                                <option value="sedan">Sedan</option>
+                                <option value="wagon">Wagon</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="preco">Preço (R$)</label>
+                            <input type="number" id="preco" step="0.01" placeholder="Ex: 85000.00" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="descricao">Descrição do Veículo</label>
+                        <textarea id="descricao" rows="4" placeholder="Descreva as condições do veículo, equipamentos, histórico de manutenção, etc."></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="opcionais">Opcionais e Acessórios</label>
+                        <textarea id="opcionais" rows="3" placeholder="Liste os opcionais e acessórios do veículo"></textarea>
+                    </div>
+                </div>
+                
+                <!-- Seção 3: Fotos do Veículo -->
+                <div class="form-section">
+                    <h3>Fotos do Veículo</h3>
+                    
+                    <div class="image-upload" id="imageUpload">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <p>Arraste imagens aqui ou clique para selecionar</p>
+                        <small>Formatos suportados: JPG, PNG. Tamanho máximo: 5MB por imagem.</small>
+                        <input type="file" id="fileInput" multiple accept="image/jpeg,image/png" style="display: none;">
+                    </div>
+                    
+                    <div class="uploaded-images" id="uploadedImages">
+                        <!-- As imagens pré-visualizadas aparecerão aqui -->
+                    </div>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="button" class="btn btn-outline" onclick="closeModal('addVehicleModal')">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Salvar Veículo</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal para Adicionar Usuário -->
+    <div id="addUserModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Adicionar Novo Usuário</h2>
+                <button class="close-modal" onclick="closeModal('addUserModal')">&times;</button>
+            </div>
+            <form id="userForm" onsubmit="saveUser(event)">
+                <div class="form-group">
+                    <label for="userName">Nome Completo</label>
+                    <input type="text" id="userName" required>
+                </div>
+                <div class="form-group">
+                    <label for="userEmail">E-mail</label>
+                    <input type="email" id="userEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="userPassword">Senha</label>
+                    <input type="password" id="userPassword" required>
+                </div>
+                <div class="form-group">
+                    <label for="userRole">Tipo de Usuário</label>
+                    <select id="userRole" required>
+                        <option value="free">Usuário Free</option>
+                        <option value="subscriber">Assinante</option>
+                        <option value="admin">Administrador</option>
+                    </select>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-outline" onclick="closeModal('addUserModal')">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Salvar Usuário</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div id="notification" class="notification"></div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <h3>PICKUPCLUB</h3>
+                    <p>A maior seleção de carros em um só lugar.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Modelos</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Ford Ranger Raptor</a></li>
+                        <li><a href="#">Toyota Hilux GR-S</a></li>
+                        <li><a href="#">Chevrolet S10 Midnight</a></li>
+                        <li><a href="#">RAM 1500 TRX</a></li>
+                        <li><a href="#">Volkswagen Amarok V6</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Links Rápidos</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="#">Sobre Nós</a></li>
+                        <li><a href="#">Planos de Assinatura</a></li>
+                        <li><a href="#">Contato</a></li>
+                        <li><a href="#">Suporte</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contato</h3>
+                    <ul class="footer-links">
+                                                <li><i class="fas fa-map-marker-alt"></i> Av. Paulista, 1000, São Paulo</li>
+                        <li><i class="fas fa-phone"></i> (11) 9999-9999</li>
+                        <li><i class="fas fa-envelope"></i> contato@pickupclub.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 PickupClub - Todos os direitos reservados</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Dados iniciais para demonstração
+        let vehicles = JSON.parse(localStorage.getItem('admin_vehicles')) || [];
+        let users = JSON.parse(localStorage.getItem('admin_users')) || [
+            { id: 1, name: "Administrador", email: "admin@pickupclub.com", role: "admin", password: "admin123" }
+        ];
+        
+        // Inicialização
+        document.addEventListener('DOMContentLoaded', function() {
+            loadStats();
+            populateYearDropdowns();
+            setupBrandModelRelations();
+            setupImageUpload();
+            
+            // Configurar formulários
+            document.getElementById('vehicleForm').addEventListener('submit', saveVehicle);
+            document.getElementById('userForm').addEventListener('submit', saveUser);
+        });
+        
+        // Funções para estatísticas
+        function loadStats() {
+            // Simular carregamento de dados
+            document.getElementById('totalVehicles').textContent = vehicles.length;
+            document.getElementById('totalUsers').textContent = users.length;
+            document.getElementById('totalSubscriptions').textContent = '24';
+            document.getElementById('totalSales').textContent = '18';
+            
+            // Mostrar notificação de atualização
+            showNotification('Estatísticas atualizadas com sucesso!', 'success');
+        }
+        
+        // Funções para modais
+        function showAddVehicleModal() {
+            document.getElementById('addVehicleModal').style.display = 'flex';
+        }
+        
+        function showAddUserModal() {
+            document.getElementById('addUserModal').style.display = 'flex';
+        }
+        
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+        
+        // Fechar modal ao clicar fora do conteúdo
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.style.display = 'none';
+            }
+        }
+        
+        // Popular dropdowns de ano
+        function populateYearDropdowns() {
+            const currentYear = new Date().getFullYear();
+            const startYear = 2000;
+            const anoModeloSelect = document.getElementById('ano_modelo');
+            const anoFabricacaoSelect = document.getElementById('ano_fabricacao');
+            
+            anoModeloSelect.innerHTML = '<option value="">Escolha um ano</option>';
+            anoFabricacaoSelect.innerHTML = '<option value="">Escolha um ano</option>';
+            
+            for (let year = currentYear + 1; year >= startYear; year--) {
+                const option = document.createElement('option');
+                option.value = year;
+                option.textContent = year;
+                anoModeloSelect.appendChild(option);
+            }
+            
+            for (let year = currentYear; year >= startYear; year--) {
+                const option = document.createElement('option');
+                option.value = year;
+                option.textContent = year;
+                anoFabricacaoSelect.appendChild(option.cloneNode(true));
+            }
+        }
+        
+        // Configurar relação entre marca e modelo
+        function setupBrandModelRelations() {
+            const marcaSelect = document.getElementById('marca');
+            const modeloSelect = document.getElementById('modelo');
+            const versaoSelect = document.getElementById('versao');
+            
+            // Modelos por marca
+            const modelos = {
+                ford: ['Ranger', 'F-150', 'Maverick'],
+                toyota: ['Hilux', 'Tacoma', 'Tundra'],
+                chevrolet: ['S10', 'Silverado', 'Montana'],
+                volkswagen: ['Amarok', 'Saveiro'],
+                ram: ['1500', '2500', '3500']
+            };
+            
+            // Versões por modelo (simplificado)
+            const versoes = {
+                Ranger: ['XL', 'XLS', 'XLT', 'Wildtrak', 'Raptor'],
+                Hilux: ['CD', 'CSR', 'SRX', 'GR-S'],
+                S10: ['LT', 'LTZ', 'High Country', 'Midnight'],
+                Amarok: ['Comfortline', 'Highline', 'Extreme'],
+                '1500': ['Big Horn', 'Laramie', 'Rebel', 'TRX']
+            };
+            
+            marcaSelect.addEventListener('change', function() {
+                const marca = this.value;
+                modeloSelect.innerHTML = '<option value="">Escolha um modelo</option>';
+                versaoSelect.innerHTML = '<option value="">Escolha uma versão</option>';
+                
+                if (marca && modelos[marca]) {
+                    modeloSelect.disabled = false;
+                    modelos[marca].forEach(function(modelo) {
+                        const option = document.createElement('option');
+                        option.value = modelo.toLowerCase();
+                        option.textContent = modelo;
+                        modeloSelect.appendChild(option);
+                    });
+                } else {
+                    modeloSelect.disabled = true;
+                    versaoSelect.disabled = true;
+                }
+            });
+            
+            modeloSelect.addEventListener('change', function() {
+                const modelo = this.options[this.selectedIndex].text;
+                versaoSelect.innerHTML = '<option value="">Escolha uma versão</option>';
+                
+                if (modelo && versoes[modelo]) {
+                    versaoSelect.disabled = false;
+                    versoes[modelo].forEach(function(versao) {
+                        const option = document.createElement('option');
+                        option.value = versao.toLowerCase();
+                        option.textContent = versao;
+                        versaoSelect.appendChild(option);
+                    });
+                } else {
+                    versaoSelect.disabled = true;
+                }
+            });
+        }
+        
+        // Configurar upload de imagens
+        function setupImageUpload() {
+            const imageUpload = document.getElementById('imageUpload');
+            const fileInput = document.getElementById('fileInput');
+            const uploadedImages = document.getElementById('uploadedImages');
+            
+            imageUpload.addEventListener('click', function() {
+                fileInput.click();
+            });
+            
+            fileInput.addEventListener('change', function(e) {
+                const files = e.target.files;
+                
+                for (let i = 0; i < files.length; i++) {
+                    const file = files[i];
+                    
+                    if (file.type.match('image.*')) {
+                        const reader = new FileReader();
+                        
+                        reader.onload = function(e) {
+                            const imagePreview = document.createElement('div');
+                            imagePreview.className = 'image-preview';
+                            
+                            const img = document.createElement('img');
+                            img.src = e.target.result;
+                            
+                            const removeBtn = document.createElement('button');
+                            removeBtn.className = 'remove-image';
+                            removeBtn.innerHTML = '&times;';
+                            removeBtn.onclick = function() {
+                                imagePreview.remove();
+                            };
+                            
+                            imagePreview.appendChild(img);
+                            imagePreview.appendChild(removeBtn);
+                            uploadedImages.appendChild(imagePreview);
+                        };
+                        
+                        reader.readAsDataURL(file);
+                    }
+                }
+                
+                // Resetar o input para permitir selecionar o mesmo arquivo novamente
+                fileInput.value = '';
+            });
+            
+            // Permitir arrastar e soltar imagens
+            imageUpload.addEventListener('dragover', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                this.style.borderColor = 'var(--destaque)';
+            });
+            
+            imageUpload.addEventListener('dragleave', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                this.style.borderColor = 'var(--cinza-escuro)';
+            });
+            
+            imageUpload.addEventListener('drop', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                this.style.borderColor = 'var(--cinza-escuro)';
+                
+                const files = e.dataTransfer.files;
+                fileInput.files = files;
+                
+                // Disparar evento change manualmente
+                const event = new Event('change');
+                fileInput.dispatchEvent(event);
+            });
+        }
+        
+        // Salvar veículo
+        function saveVehicle(e) {
+            e.preventDefault();
+            
+            // Obter valores do formulário
+            const placa = document.getElementById('placa').value;
+            const marca = document.getElementById('marca').value;
+            const modeloSelect = document.getElementById('modelo');
+            const modelo = modeloSelect.options[modeloSelect.selectedIndex].text;
+            const anoModelo = document.getElementById('ano_modelo').value;
+            const anoFabricacao = document.getElementById('ano_fabricacao').value;
+            const versaoSelect = document.getElementById('versao');
+            const versao = versaoSelect.options[versaoSelect.selectedIndex].text;
+            const cor = document.getElementById('cor').value;
+            const quilometragem = document.getElementById('quilometragem').value;
+            const combustivel = document.getElementById('combustivel').value;
+            const cambio = document.getElementById('cambio').value;
+            const portas = document.getElementById('portas').value;
+            const direcao = document.getElementById('direcao').value;
+            const carroceria = document.getElementById('carroceria').value;
+            const preco = document.getElementById('preco').value;
+            const descricao = document.getElementById('descricao').value;
+            const opcionais = document.getElementById('opcionais').value;
+            
+            // Validar dados
+            if (!placa || !marca || !modelo || !anoModelo || !anoFabricacao || !versao || !cor || !quilometragem || 
+                !combustivel || !cambio || !portas || !direcao || !carroceria || !preco) {
+                showNotification('Por favor, preencha todos os campos obrigatórios.', 'error');
+                return;
+            }
+            
+            // Criar objeto do veículo
+            const vehicle = {
+                id: Date.now(), // ID único baseado no timestamp
+                placa,
+                marca,
+                modelo,
+                anoModelo: parseInt(anoModelo),
+                anoFabricacao: parseInt(anoFabricacao),
+                versao,
+                cor,
+                quilometragem: parseInt(quilometragem),
+                combustivel,
+                cambio,
+                portas: parseInt(portas),
+                direcao,
+                carroceria,
+                preco: parseFloat(preco),
+                descricao,
+                opcionais,
+                imagens: [], // URLs das imagens (em uma aplicação real)
+                dataCriacao: new Date().toISOString(),
+                // Adicionar campos para melhor exibição no catálogo
+                marcaDisplay: document.getElementById('marca').options[document.getElementById('marca').selectedIndex].text,
+                modeloDisplay: modelo,
+                precoFormatado: new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(preco)
+            };
+            
+            // Adicionar aos veículos do admin
+            vehicles.push(vehicle);
+            localStorage.setItem('admin_vehicles', JSON.stringify(vehicles));
+            
+            // SALVAR TAMBÉM EM UM LOCALSTORAGE ESPECÍFICO PARA O CATÁLOGO
+            let catalogVehicles = JSON.parse(localStorage.getItem('catalog_vehicles')) || [];
+            catalogVehicles.push(vehicle);
+            localStorage.setItem('catalog_vehicles', JSON.stringify(catalogVehicles));
+            
+            // Fechar modal e mostrar notificação
+            closeModal('addVehicleModal');
+            showNotification('Veículo cadastrado com sucesso!', 'success');
+            
+            // Atualizar estatísticas
+            loadStats();
+            
+            // Limpar formulário
+            document.getElementById('vehicleForm').reset();
+            document.getElementById('uploadedImages').innerHTML = '';
+            
+            // Recarregar os selects que foram desabilitados
+            document.getElementById('modelo').disabled = true;
+            document.getElementById('versao').disabled = true;
+            
+            console.log('Veículo salvo no catálogo:', vehicle);
+            console.log('Total de veículos no catálogo:', catalogVehicles.length);
+        }
+        
+        // Salvar usuário
+        function saveUser(e) {
+            e.preventDefault();
+            
+            // Obter valores do formulário
+            const name = document.getElementById('userName').value;
+            const email = document.getElementById('userEmail').value;
+            const password = document.getElementById('userPassword').value;
+            const role = document.getElementById('userRole').value;
+            
+            // Validar dados
+            if (!name || !email || !password || !role) {
+                showNotification('Por favor, preencha todos os campos.', 'error');
+                return;
+            }
+            
+            // Verificar se o e-mail já existe
+            if (users.some(user => user.email === email)) {
+                showNotification('Já existe um usuário com este e-mail.', 'error');
+                return;
+            }
+            
+            // Criar objeto do usuário
+            const user = {
+                id: Date.now(), // ID único baseado no timestamp
+                name,
+                email,
+                password, // Em uma aplicação real, a senha seria criptografada
+                role,
+                dataCriacao: new Date().toISOString()
+            };
+            
+            // Adicionar às "listas" (em uma aplicação real, seria uma chamada API)
+            users.push(user);
+            localStorage.setItem('admin_users', JSON.stringify(users));
+            
+            // Fechar modal e mostrar notificação
+            closeModal('addUserModal');
+            showNotification('Usuário cadastrado com sucesso!', 'success');
+            
+            // Atualizar estatísticas
+            loadStats();
+            
+            // Limpar formulário
+            document.getElementById('userForm').reset();
+        }
+        
+        // Mostrar notificação
+        function showNotification(message, type) {
+            const notification = document.getElementById('notification');
+            notification.textContent = message;
+            notification.className = `notification ${type}`;
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+        
+        // Logout
+        function logout() {
+            if (confirm('Tem certeza que deseja sair?')) {
+                // Em uma aplicação real, aqui seria feita a limpeza de tokens de autenticação
+                window.location.href = 'index.html';
+            }
+        }
+        
+        // Funções para outras ações (seriam implementadas em uma aplicação real)
+        function showEditVehicles() {
+            showNotification('Funcionalidade em desenvolvimento.', 'error');
+        }
+        
+
+        function viewAllVehicles() {
+            showNotification('Funcionalidade em desenvolvimento.', 'error');
+        }
+        
+        function showEditUsers() {
+            showNotification('Funcionalidade em desenvolvimento.', 'error');
+        }
+        
+        function showUserReports() {
+            showNotification('Funcionalidade em desenvolvimento.', 'error');
+        }
+        
+        function showSubscriptionPlans() {
+            showNotification('Funcionalidade em desenvolvimento.', 'error');
+        }
+        
+        function showActiveSubscriptions() {
+            showNotification('Funcionalidade em desenvolvimento.', 'error');
+        }
+        
+        function showPaymentHistory() {
+            showNotification('Funcionalidade em desenvolvimento.', 'error');
+        }
+        
+        function showSiteSettings() {
+            showNotification('Funcionalidade em desenvolvimento.', 'error');
+        }
+        
+        function showSystemPreferences() {
+            showNotification('Funcionalidade em desenvolvimento.', 'error');
+        }
+        
+        function showSecuritySettings() {
+            showNotification('Funcionalidade em desenvolvimento.', 'error');
+        }
+        
+    </script>
+    <script src="utils.js"></script>
+
+    <script src="utils.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    // ==================== ESTATÍSTICAS ====================
+    function loadStats() {
+        document.getElementById("totalVehicles").textContent = getVehicles().length;
+        document.getElementById("totalUsers").textContent = getUsers().length;
+        document.getElementById("totalSubscriptions").textContent = 0; // ainda não implementado
+        document.getElementById("totalSales").textContent = 0; // ainda não implementado
+    }
+    loadStats();
+
+    // ==================== VEÍCULOS ====================
+    const vehicleForm = document.getElementById("vehicleForm");
+    if (vehicleForm) {
+        vehicleForm.addEventListener("submit", (e) => {
+            e.preventDefault();
+
+            const placa = document.getElementById("placa").value;
+            const marca = document.getElementById("marca").value;
+            const modelo = document.getElementById("modelo").value;
+            const ano = document.getElementById("ano").value;
+            const preco = document.getElementById("preco").value;
+            const descricao = document.getElementById("descricao").value;
+
+            let vehicles = getVehicles();
+
+            if (vehicles.some(v => v.placa === placa)) {
+                showNotification("Já existe um veículo com essa placa!", "error");
+                return;
+            }
+
+            vehicles.push({ placa, marca, modelo, ano, preco, descricao });
+            saveVehicles(vehicles);
+
+            showNotification("Veículo cadastrado com sucesso!", "success");
+            vehicleForm.reset();
+            closeModal('addVehicleModal');
+            loadStats();
+        });
+    }
+
+    // Visualizar veículos cadastrados (simples: console.log)
+    window.viewAllVehicles = () => {
+        console.table(getVehicles());
+        showNotification("Lista de veículos exibida no console.", "success");
+    };
+
+    // ==================== USUÁRIOS ====================
+    function showAddUserModal() {
+        const email = prompt("Digite o e-mail do novo usuário:");
+        if (!email) return;
+
+        const users = getUsers();
+        if (users.some(u => u.email === email)) {
+            showNotification("Usuário já existe!", "error");
+            return;
+        }
+
+        users.push({ email, role: "user" });
+        saveUsers(users);
+
+        showNotification("Usuário adicionado com sucesso!", "success");
+        loadStats();
+    }
+    window.showAddUserModal = showAddUserModal;
+
+    // Gerenciar usuários (simples: console.log)
+    window.showEditUsers = () => {
+        console.table(getUsers());
+        showNotification("Lista de usuários exibida no console.", "success");
+    };
+});
+</script>
+
+</body>
+</html>

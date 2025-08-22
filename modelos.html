@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo de Veículos - PickupClub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --preto: #000000;
+            --preto-cinza: #1A1A1A;
+            --branco: #FFFFFF;
+            --destaque: #FFD700;
+            --destaque-escuro: #D4AF37;
+            --cinza-escuro: #333333;
+            --cinza-medio: #666666;
+            --cinza-claro: #999999;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--branco);
+            background-color: var(--preto);
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: var(--preto);
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--cinza-escuro);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background-color: var(--destaque);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: var(--preto);
+            font-size: 1.2rem;
+        }
+        
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--branco);
+            letter-spacing: 2px;
+        }
+        
+        .btn {
+            padding: 0.6rem 1.5rem;
+            border-radius: 0;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+            display: inline-block;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+        
+        .btn-outline {
+            color: var(--branco);
+            border: 2px solid var(--branco);
+            background: transparent;
+        }
+        
+        .btn-outline:hover {
+            background-color: var(--branco);
+            color: var(--preto);
+        }
+        
+        .btn-primary {
+            background-color: var(--destaque);
+            color: var(--preto);
+            border: 2px solid var(--destaque);
+        }
+        
+        .btn-primary:hover {
+            background-color: transparent;
+            color: var(--destaque);
+        }
+        
+        /* Page Title */
+        .page-title {
+            text-align: center;
+            padding: 3rem 0;
+            background: linear-gradient(135deg, var(--preto-cinza) 0%, var(--preto) 100%);
+            border-bottom: 1px solid var(--cinza-escuro);
+        }
+        
+        .page-title h1 {
+            font-size: 2.5rem;
+            color: var(--destaque);
+            margin-bottom: 1rem;
+        }
+        
+        .page-title p {
+            color: var(--cinza-claro);
+            font-size: 1.1rem;
+        }
+        
+        /* Catálogo */
+        .catalog {
+            padding: 3rem 0;
+        }
+        
+        .catalog-filters {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        
+        .filter-group label {
+            font-size: 0.9rem;
+            color: var(--cinza-claro);
+        }
+        
+        .filter-group select, .filter-group input {
+            padding: 0.5rem;
+            background-color: var(--preto);
+            border: 1px solid var(--cinza-escuro);
+            color: var(--branco);
+            min-width: 150px;
+        }
+        
+        .vehicles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .vehicle-card {
+            background-color: var(--preto-cinza);
+            border: 1px solid var(--cinza-escuro);
+            transition: transform 0.3s, box-shadow 0.3s;
+            overflow: hidden;
+        }
+        
+        .vehicle-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(255, 215, 0, 0.1);
+        }
+        
+        .vehicle-image {
+            height: 200px;
+            background-color: var(--preto);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        
+        .vehicle-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .vehicle-image .placeholder {
+            font-size: 3rem;
+            color: var(--cinza-medio);
+        }
+        
+        .vehicle-details {
+            padding: 1.5rem;
+        }
+        
+        .vehicle-title {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--destaque);
+        }
+        
+        .vehicle-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+        
+        .vehicle-info span {
+            color: var(--cinza-claro);
+        }
+        
+        .vehicle-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--destaque);
+            margin: 1rem 0;
+        }
+        
+        .vehicle-description {
+            color: var(--cinza-claro);
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        .no-vehicles {
+            text-align: center;
+            padding: 3rem;
+            color: var(--cinza-claro);
+            grid-column: 1 / -1;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--preto-cinza);
+            padding: 3rem 0 2rem;
+            border-top: 1px solid var(--cinza-escuro);
+            margin-top: 3rem;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+        
+        .footer-column h3 {
+            color: var(--destaque);
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .footer-links a {
+            color: var(--cinza-claro);
+            text-decoration: none;
+            transition: color 0.3s;
+            font-weight: 300;
+        }
+        
+        .footer-links a:hover {
+            color: var(--destaque);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border: 1px solid var(--cinza-escuro);
+            border-radius: 50%;
+            color: var(--cinza-claro);
+            transition: all 0.3s;
+        }
+        
+        .social-links a:hover {
+            border-color: var(--destaque);
+            color: var(--destaque);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid var(--cinza-escuro);
+            color: var(--cinza-medio);
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .vehicles-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .catalog-filters {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <div class="logo-icon">P</div>
+                <div class="logo-text">PICKUPCLUB</div>
+            </div>
+            <div>
+                <a href="index.html" class="btn btn-outline">Voltar ao Site</a>
+                <a href="area-admin.html" class="btn btn-primary">Painel Admin</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Title -->
+    <section class="page-title">
+        <div class="container">
+            <h1>CATÁLOGO DE VEÍCULOS</h1>
+            <p>Confira nossa seleção exclusiva de picapes premium</p>
+        </div>
+    </section>
+
+    <!-- Catálogo -->
+    <section class="catalog">
+        <div class="container">
+            <div class="catalog-filters">
+                <div class="filter-group">
+                    <label for="filter-marca">Marca</label>
+                    <select id="filter-marca">
+                        <option value="">Todas as marcas</option>
+                        <option value="ford">Ford</option>
+                        <option value="toyota">Toyota</option>
+                        <option value="chevrolet">Chevrolet</option>
+                        <option value="volkswagen">Volkswagen</option>
+                        <option value="ram">RAM</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="filter-preco">Preço Máximo</label>
+                    <select id="filter-preco">
+                        <option value="">Qualquer preço</option>
+                        <option value="50000">Até R$ 50.000</option>
+                        <option value="100000">Até R$ 100.000</option>
+                        <option value="150000">Até R$ 150.000</option>
+                        <option value="200000">Até R$ 200.000</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="filter-ano">Ano Mínimo</label>
+                    <select id="filter-ano">
+                        <option value="">Qualquer ano</option>
+                        <option value="2020">2020 ou mais novo</option>
+                        <option value="2018">2018 ou mais novo</option>
+                        <option value="2015">2015 ou mais novo</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="filter-order">Ordenar por</label>
+                    <select id="filter-order">
+                        <option value="newest">Mais recentes</option>
+                        <option value="price-asc">Preço: menor primeiro</option>
+                        <option value="price-desc">Preço: maior primeiro</option>
+                        <option value="year-desc">Ano: mais novo primeiro</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="vehicles-grid" id="vehiclesGrid">
+                <!-- Os veículos serão carregados aqui via JavaScript -->
+                <div class="no-vehicles">
+                    <i class="fas fa-car" style="font-size: 3rem; margin-bottom: 1rem;"></i>
+                    <h3>Nenhum veículo cadastrado</h3>
+                    <p>Volte ao painel administrativo para adicionar veículos ao catálogo.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <h3>PICKUPCLUB</h3>
+                    <p>A maior seleção de carros em um só lugar.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Modelos</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Ford Ranger Raptor</a></li>
+                        <li><a href="#">Toyota Hilux GR-S</a></li>
+                        <li><a href="#">Chevrolet S10 Midnight</a></li>
+                        <li><a href="#">RAM 1500 TRX</a></li>
+                        <li><a href="#">Volkswagen Amarok V6</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Links Rápidos</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="#">Sobre Nós</a></li>
+                        <li><a href="#">Planos de Assinatura</a></li>
+                        <li><a href="#">Contato</a></li>
+                        <li><a href="#">Suporte</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contato</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-map-marker-alt"></i> Av. Paulista, 1000, São Paulo</li>
+                        <li><i class="fas fa-phone"></i> (11) 9999-9999</li>
+                        <li><i class="fas fa-envelope"></i> contato@pickupclub.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 PickupClub - Todos os direitos reservados</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Carregar veículos do catálogo
+        function loadVehicles() {
+            const vehiclesGrid = document.getElementById('vehiclesGrid');
+            const vehicles = JSON.parse(localStorage.getItem('catalog_vehicles')) || [];
+            
+            // Aplicar filtros
+            const marcaFilter = document.getElementById('filter-marca').value;
+            const precoFilter = document.getElementById('filter-preco').value;
+            const anoFilter = document.getElementById('filter-ano').value;
+            const orderFilter = document.getElementById('filter-order').value;
+            
+            let filteredVehicles = [...vehicles];
+            
+            // Filtrar por marca
+            if (marcaFilter) {
+                filteredVehicles = filteredVehicles.filter(vehicle => vehicle.marca === marcaFilter);
+            }
+            
+            // Filtrar por preço
+            if (precoFilter) {
+                const maxPrice = parseInt(precoFilter);
+                filteredVehicles = filteredVehicles.filter(vehicle => vehicle.preco <= maxPrice);
+            }
+            
+            // Filtrar por ano
+            if (anoFilter) {
+                const minYear = parseInt(anoFilter);
+                filteredVehicles = filteredVehicles.filter(vehicle => parseInt(vehicle.anoFabricacao) >= minYear);
+            }
+            
+            // Ordenar
+            switch(orderFilter) {
+                case 'price-asc':
+                    filteredVehicles.sort((a, b) => a.preco - b.preco);
+                    break;
+                case 'price-desc':
+                    filteredVehicles.sort((a, b) => b.preco - a.preco);
+                    break;
+                case 'year-desc':
+                    filteredVehicles.sort((a, b) => b.anoFabricacao - a.anoFabricacao);
+                    break;
+                case 'newest':
+                default:
+                    filteredVehicles.sort((a, b) => new Date(b.dataCriacao) - new Date(a.dataCriacao));
+                    break;
+            }
+            
+            // Limpar grid
+            vehiclesGrid.innerHTML = '';
+            
+            // Exibir mensagem se não houver veículos
+            if (filteredVehicles.length === 0) {
+                vehiclesGrid.innerHTML = `
+                    <div class="no-vehicles">
+                        <i class="fas fa-search" style="font-size: 3rem; margin-bottom: 1rem;"></i>
+                        <h3>Nenhum veículo encontrado</h3>
+                        <p>Tente ajustar os filtros ou adicionar mais veículos no painel administrativo.</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            // Adicionar veículos ao grid
+            filteredVehicles.forEach(vehicle => {
+                const vehicleCard = document.createElement('div');
+                vehicleCard.className = 'vehicle-card';
+                
+                vehicleCard.innerHTML = `
+                    <div class="vehicle-image">
+                        <div class="placeholder">
+                            <i class="fas fa-car"></i>
+                        </div>
+                    </div>
+                    <div class="vehicle-details">
+                        <h3 class="vehicle-title">${vehicle.marcaDisplay} ${vehicle.modeloDisplay}</h3>
+                        <div class="vehicle-info">
+                            <span>Ano: ${vehicle.anoFabricacao}/${vehicle.anoModelo}</span>
+                            <span>KM: ${vehicle.quilometragem}</span>
+                            <span>${vehicle.cambio === 'automatico' ? 'Automático' : 'Manual'}</span>
+                            <span>${vehicle.combustivel.charAt(0).toUpperCase() + vehicle.combustivel.slice(1)}</span>
+                        </div>
+                        <div class="vehicle-price">${vehicle.precoFormatado}</div>
+                        <p class="vehicle-description">${vehicle.descricao || 'Veículo em excelente estado, pronto para entrega.'}</p>
+                        <button class="btn btn-primary" style="width: 100%;">Tenho Interesse</button>
+                    </div>
+                `;
+                
+                vehiclesGrid.appendChild(vehicleCard);
+            });
+        }
+        
+        // Inicializar a página
+        document.addEventListener('DOMContentLoaded', function() {
+            loadVehicles();
+            
+            // Adicionar event listeners aos filtros
+            document.getElementById('filter-marca').addEventListener('change', loadVehicles);
+            document.getElementById('filter-preco').addEventListener('change', loadVehicles);
+            document.getElementById('filter-ano').addEventListener('change', loadVehicles);
+            document.getElementById('filter-order').addEventListener('change', loadVehicles);
+        });
+        // ==================== SISTEMA DE AUTENTICAÇÃO ====================
+// Funções para gerenciar usuários
+function getUsers() {
+    return JSON.parse(localStorage.getItem('pickupclub_users')) || [];
+}
+
+function saveUsers(users) {
+    localStorage.setItem('pickupclub_users', JSON.stringify(users));
+}
+
+// Funções para sessão atual
+function getCurrentUser() {
+    return JSON.parse(localStorage.getItem('pickupclub_currentUser')) || null;
+}
+
+function setCurrentUser(user) {
+    localStorage.setItem('pickupclub_currentUser', JSON.stringify(user));
+}
+
+function isLoggedIn() {
+    return getCurrentUser() !== null;
+}
+
+function logout() {
+    localStorage.removeItem('pickupclub_currentUser');
+    window.location.href = 'index.html';
+}
+
+// Função para verificar se usuário é admin
+function isAdmin() {
+    const user = getCurrentUser();
+    return user && user.role === 'admin';
+}
+
+// Função de notificação
+function showNotification(message, type = 'success') {
+    // Remove notificação existente
+    const existingNotification = document.getElementById('global-notification');
+    if (existingNotification) {
+        existingNotification.remove();
+    }
+    
+    // Cria nova notificação
+    const notification = document.createElement('div');
+    notification.id = 'global-notification';
+    notification.style.cssText = `
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        padding: 15px 20px;
+        border-radius: 5px;
+        color: white;
+        z-index: 10000;
+        font-weight: 500;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        transition: all 0.3s ease;
+        max-width: 400px;
+    `;
+    
+    notification.style.backgroundColor = type === 'success' ? '#23d160' : '#ff3860';
+    notification.textContent = message;
+    
+    document.body.appendChild(notification);
+    
+    // Remove após 5 segundos
+    setTimeout(() => {
+        if (notification.parentNode) {
+            notification.style.opacity = '0';
+            setTimeout(() => notification.remove(), 300);
+        }
+    }, 5000);
+}
+
+// ==================== INICIALIZAÇÃO ====================
+// Criar usuários iniciais se não existirem
+function initializeAuth() {
+    const users = getUsers();
+    
+    if (users.length === 0) {
+        const initialUsers = [
+            {
+                id: 1,
+                name: "Administrador",
+                email: "admin@pickupclub.com",
+                password: "admin123", // Em sistema real, isso seria criptografado
+                role: "admin",
+                createdAt: new Date().toISOString()
+            },
+            {
+                id: 2, 
+                name: "Moderador",
+                email: "moderador@pickupclub.com", 
+                password: "moderator123",
+                role: "moderator",
+                createdAt: new Date().toISOString()
+            }
+        ];
+        
+        saveUsers(initialUsers);
+        console.log('Usuários iniciais criados!');
+    }
+}
+
+// Executar inicialização quando a página carregar
+document.addEventListener('DOMContentLoaded', function() {
+    initializeAuth();
+});
+    </script>
+    <script src="utils.js"></script>
+</body>
+</html>

@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PickupClub Premium - Exclusivo para Assinantes</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --preto: #000000;
+            --preto-cinza: #1A1A1A;
+            --branco: #FFFFFF;
+            --destaque: #FFD700;
+            --destaque-escuro: #D4AF37;
+            --cinza-escuro: #333333;
+            --cinza-medio: #666666;
+            --cinza-claro: #999999;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--branco);
+            background-color: var(--preto);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        /* Header Styles */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 1.5rem 0;
+            transition: background-color 0.3s ease;
+        }
+        
+        header.scrolled {
+            background-color: rgba(0, 0, 0, 0.9);
+            padding: 1rem 0;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background-color: var(--destaque);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: var(--preto);
+            font-size: 1.5rem;
+        }
+        
+        .logo-text {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--branco);
+            letter-spacing: 2px;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+        }
+        
+        nav a {
+            color: var(--branco);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: color 0.3s;
+            position: relative;
+        }
+        
+        nav a:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--destaque);
+            transition: width 0.3s ease;
+            z-index: 1;
+        }
+        
+        nav a:hover {
+            color: var(--destaque);
+        }
+        
+        nav a:hover:after {
+            width: 100%;
+        }
+        
+        .header-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .btn {
+            padding: 0.8rem 1.8rem;
+            border-radius: 0;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+            display: inline-block;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+        
+        .btn-outline {
+            color: var(--branco);
+            border: 2px solid var(--branco);
+            background: transparent;
+        }
+        
+        .btn-outline:hover {
+            background-color: var(--branco);
+            color: var(--preto);
+        }
+        
+        .btn-primary {
+            background-color: var(--destaque);
+            color: var(--preto);
+            border: 2px solid var(--destaque);
+        }
+        
+        .btn-primary:hover {
+            background-color: transparent;
+            color: var(--destaque);
+        }
+        
+        /* Hero Section with Video Background */
+        .hero {
+            height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+        }
+        
+        .video-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: -1;
+        }
+        
+        .video-background video {
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            object-fit: cover;
+        }
+        
+        .video-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.5));
+            z-index: 0;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            padding: 2rem;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: var(--destaque);
+            margin-bottom: 1.5rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-weight: 400;
+        }
+        
+        .hero-title {
+            font-size: 4rem;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+        
+        .hero-title span {
+            color: var(--destaque);
+        }
+        
+        .hero-description {
+            font-size: 1.2rem;
+            margin-bottom: 2.5rem;
+            max-width: 600px;
+            font-weight: 300;
+            line-height: 1.6;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+        }
+        
+        /* Preview Section */
+        .preview {
+            padding: 8rem 0;
+            background-color: var(--preto);
+            text-align: center;
+        }
+        
+        .preview-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .preview-title {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: var(--branco);
+        }
+        
+        .preview-title span {
+            color: var(--destaque);
+        }
+        
+        .preview-description {
+            font-size: 1.2rem;
+            margin-bottom: 3rem;
+            color: var(--cinza-claro);
+            line-height: 1.8;
+        }
+        
+        .preview-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 4rem 0;
+        }
+        
+        .preview-card {
+            background-color: var(--preto-cinza);
+            padding: 2rem;
+            border: 1px solid var(--cinza-escuro);
+            transition: transform 0.3s;
+        }
+        
+        .preview-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .preview-card i {
+            font-size: 3rem;
+            color: var(--destaque);
+            margin-bottom: 1rem;
+        }
+        
+        .preview-card h3 {
+            color: var(--branco);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+        
+        .preview-card p {
+            color: var(--cinza-claro);
+            font-size: 0.9rem;
+        }
+        
+        /* Login Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background-color: var(--preto-cinza);
+            padding: 3rem;
+            border: 1px solid var(--destaque);
+            width: 100%;
+            max-width: 400px;
+            position: relative;
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            color: var(--cinza-claro);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+        
+        .close-modal:hover {
+            color: var(--destaque);
+        }
+        
+        .modal-title {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--destaque);
+            font-size: 1.8rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--cinza-claro);
+            font-size: 0.9rem;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 0.8rem;
+            background-color: var(--preto);
+            border: 1px solid var(--cinza-escuro);
+            color: var(--branco);
+            font-size: 1rem;
+        }
+        
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--destaque);
+        }
+        
+        .form-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+        }
+        
+        .remember-me {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .forgot-password {
+            color: var(--destaque);
+            text-decoration: none;
+        }
+        
+        .forgot-password:hover {
+            text-decoration: underline;
+        }
+        
+        .modal-footer {
+            text-align: center;
+            margin-top: 1.5rem;
+            color: var(--cinza-claro);
+            font-size: 0.9rem;
+        }
+        
+        .modal-footer a {
+            color: var(--destaque);
+            text-decoration: none;
+        }
+        
+        .modal-footer a:hover {
+            text-decoration: underline;
+        }
+        
+        /* Exclusive Section */
+        .exclusive {
+            padding: 8rem 0;
+            background-color: var(--preto-cinza);
+            position: relative;
+        }
+        
+        .exclusive::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1601268859287-9cec8a74e9f8?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.2;
+        }
+        
+        .exclusive-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        .exclusive-title {
+            font-size: 3rem;
+            margin-bottom: 2rem;
+            color: var(--branco);
+        }
+        
+        .exclusive-title span {
+            color: var(--destaque);
+        }
+        
+        .exclusive-description {
+            font-size: 1.2rem;
+            margin-bottom: 3rem;
+            color: var(--cinza-claro);
+            line-height: 1.8;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--preto-cinza);
+            padding: 5rem 0 2rem;
+            border-top: 1px solid var(--cinza-escuro);
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+        
+        .footer-column h3 {
+            color: var(--destaque);
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .footer-links a {
+            color: var(--cinza-claro);
+            text-decoration: none;
+            transition: color 0.3s;
+            font-weight: 300;
+        }
+        
+        .footer-links a:hover {
+            color: var(--destaque);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border: 1px solid var(--cinza-escuro);
+            border-radius: 50%;
+            color: var(--cinza-claro);
+            transition: all 0.3s;
+        }
+        
+        .social-links a:hover {
+            border-color: var(--destaque);
+            color: var(--destaque);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid var(--cinza-escuro);
+            color: var(--cinza-medio);
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero-title {
+                font-size: 3rem;
+            }
+            
+            nav ul {
+                gap: 1.5rem;
+            }
+            
+            .preview-grid {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .preview-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .social-links {
+                justify-content: center;
+            }
+            
+            .modal-content {
+                padding: 2rem;
+                margin: 1rem;
+            }
+            
+            /* Adjust video for mobile */
+            .video-background {
+                background: url('https://images.unsplash.com/photo-1626668893636-32f7aad4d8f8?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1600&q=80') no-repeat center center/cover;
+            }
+            
+            .video-background video {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header id="header">
+        <div class="container header-container">
+            <div class="logo">
+                <div class="logo-icon">P</div>
+                <div class="logo-text">PICKUPCLUB</div>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="modelos.html">Modelos</a></li>
+                    <li><a href="#">Galeria</a></li>
+                    <li><a href="#" onclick="showLoginModal()">Assinatura</a></li>
+                    <li><a href="#">Contato</a></li>
+                </ul>
+            </nav>
+            <div class="header-buttons">
+                <a href="#" class="btn btn-outline" onclick="showLoginModal()">Login</a>
+                <a href="#" class="btn btn-primary" onclick="showLoginModal()">Assinar</a>
+                <!-- Botão de admin (visível apenas para administradores ou em desenvolvimento) -->
+                <a href="login-admin.html" class="btn btn-outline" style="font-size: 0.7rem; padding: 0.4rem 0.8rem;">Admin</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section with Video Background -->
+    <section class="hero">
+        <div class="video-background">
+            <video autoplay muted loop playsinline>
+                <source src="Vídeo sem títulow ‐ Feito com o Clipchamp.mp4" type="video/mp4">
+                Seu navegador não suporta vídeos HTML5.
+            </video>
+            <div class="video-overlay"></div>
+        </div>
+        
+        <div class="container hero-content">
+            <div class="hero-subtitle">Exclusividade e Potência</div>
+            <h1 class="hero-title" style="font-size: 45px;">
+                Encontre aqui a maior variedade de carros <span>sempre com condições acessíveis e ofertas especiais.</span>
+            </h1>
+            <p class="hero-description">Acesso exclusivo para assinantes. Faça parte do clube seleto que tem acesso às melhores picapes do mercado.</p>
+            <div class="hero-buttons">
+                <a href="#" class="btn btn-primary" onclick="showLoginModal()">Fazer Login</a>
+                <a href="#" class="btn btn-outline" onclick="showLoginModal()">Criar Conta</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Preview Section -->
+    <section class="preview">
+        <div class="container preview-content">
+            <h2 class="preview-title">EXCLUSIVO PARA <span>ASSINANTES</span></h2>
+            <p class="preview-description">Nossa plataforma oferece acesso privilegiado às picapes mais desejadas do mercado. Faça parte do clube seleto que tem contato direto com veículos premium.</p>
+            
+            <div class="preview-grid">
+                <div class="preview-card">
+                    <i class="fas fa-lock"></i>
+                    <h3>Acesso Restrito</h3>
+                    <p>Somente assinantes têm acesso completo ao nosso catálogo exclusivo de veículos.</p>
+                </div>
+                <div class="preview-card">
+                    <i class="fas fa-car"></i>
+                    <h3>Veículos Premium</h3>
+                    <p>Picapes selecionadas, das marcas mais conceituadas do mercado automotivo.</p>
+                </div>
+                <div class="preview-card">
+                    <i class="fas fa-percentage"></i>
+                    <h3>Condições Especiais</h3>
+                    <p>Preços e condições de pagamento exclusivas para membros do clube.</p>
+                </div>
+            </div>
+            
+            <a href="#" class="btn btn-primary" onclick="showLoginModal()">Quero Fazer Parte</a>
+        </div>
+    </section>
+
+    <!-- Exclusive Section -->
+    <section class="exclusive">
+        <div class="container exclusive-content">
+            <h2 class="exclusive-title">EXPERIÊNCIA <span>EXCLUSIVA</span></h2>
+            <p class="exclusive-description">Nossa plataforma oferece acesso privilegiado às picapes mais desejadas do mercado. Com condições especializadas de assinatura, você pode ter contato direto com veículos premium que não estão disponíveis ao público geral.</p>
+            <a href="#" class="btn btn-primary" onclick="showLoginModal()">Solicitar Convite</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <h3>PICKUPCLUB</h3>
+                    <p>A maior seleção de carros em um só lugar.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Modelos</h3>
+                    <ul class="footer-links">
+                        <li><a href="#" onclick="showLoginModal()">Ford Ranger Raptor</a></li>
+                        <li><a href="#" onclick="showLoginModal()">Toyota Hilux GR-S</a></li>
+                        <li><a href="#" onclick="showLoginModal()">Chevrolet S10 Midnight</a></li>
+                        <li><a href="#" onclick="showLoginModal()">RAM 1500 TRX</a></li>
+                        <li><a href="#" onclick="showLoginModal()">Volkswagen Amarok V6</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Links Rápidos</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#">Sobre Nós</a></li>
+                        <li><a href="#" onclick="showLoginModal()">Planos de Assinatura</a></li>
+                        <li><a href="#">Perguntas Frequentes</a></li>
+                        <li><a href="#">Contato</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contato</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-phone"></i> (62) 3333-3333</li>
+                        <li><i class="fas fa-envelope"></i> contato@pickupclub.com</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Av. Rio Grande do Sul, 343 - Goiânia, GO</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 PICKUPCLUB - Todos os direitos reservados</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeLoginModal()">&times;</span>
+            <h2 class="modal-title">ACESSO EXCLUSIVO</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="email">E-mail</label>
+                    <input type="email" id="email" required placeholder="Seu e-mail cadastrado">
+                </div>
+                <div class="form-group">
+                    <label for="password">Senha</label>
+                    <input type="password" id="password" required placeholder="Sua senha">
+                </div>
+                <div class="form-options">
+                    <div class="remember-me">
+                        <input type="checkbox" id="remember">
+                        <label for="remember">Lembrar-me</label>
+                    </div>
+                    <a href="#" class="forgot-password">Esqueci a senha</a>
+                </div>
+                <button type="button" class="btn btn-primary" style="width: 100%;" onclick="login()">Entrar</button>
+            </form>
+            <div class="modal-footer">
+                <p>Não tem uma conta? <a href="#" onclick="showRegisterModal()">Cadastre-se aqui</a></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Header scroll effect
+        window.addEventListener('scroll', function() {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+        
+        // Video fallback for mobile
+        function isMobileDevice() {
+            return (typeof window.orientation !== "undefined") || (navigator.userAgent.indexOf('IEMobile') !== -1);
+        }
+        
+        if (isMobileDevice()) {
+            document.querySelector('.video-background video').style.display = 'none';
+        }
+        
+        // Modal functions
+        function showLoginModal() {
+            document.getElementById('loginModal').style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+        
+        function closeLoginModal() {
+            document.getElementById('loginModal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+        
+        function showRegisterModal() {
+            closeLoginModal();
+            alert('Redirecionando para página de cadastro...');
+            // Aqui você pode redirecionar para uma página de cadastro
+        }
+        
+        function login() {
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            
+            if (email && password) {
+                // Login bem-sucedido - redirecionar com parâmetro de autenticação
+                alert('Login realizado com sucesso! Redirecionando para a página de modelos...');
+                window.location.href = 'modelos.html?auth=true';
+            } else {
+                alert('Por favor, preencha todos os campos.');
+            }
+        }
+        
+        // Fechar modal clicando fora dele
+        window.addEventListener('click', function(event) {
+            const modal = document.getElementById('loginModal');
+            if (event.target === modal) {
+                closeLoginModal();
+            }
+        });
+        
+        // Fechar modal com ESC
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                closeLoginModal();
+            }
+        });
+        // ==================== SISTEMA DE AUTENTICAÇÃO ====================
+// Funções para gerenciar usuários
+function getUsers() {
+    return JSON.parse(localStorage.getItem('pickupclub_users')) || [];
+}
+
+function saveUsers(users) {
+    localStorage.setItem('pickupclub_users', JSON.stringify(users));
+}
+
+// Funções para sessão atual
+function getCurrentUser() {
+    return JSON.parse(localStorage.getItem('pickupclub_currentUser')) || null;
+}
+
+function setCurrentUser(user) {
+    localStorage.setItem('pickupclub_currentUser', JSON.stringify(user));
+}
+
+function isLoggedIn() {
+    return getCurrentUser() !== null;
+}
+
+function logout() {
+    localStorage.removeItem('pickupclub_currentUser');
+    window.location.href = 'index.html';
+}
+
+// Função para verificar se usuário é admin
+function isAdmin() {
+    const user = getCurrentUser();
+    return user && user.role === 'admin';
+}
+
+// Função de notificação
+function showNotification(message, type = 'success') {
+    // Remove notificação existente
+    const existingNotification = document.getElementById('global-notification');
+    if (existingNotification) {
+        existingNotification.remove();
+    }
+    
+    // Cria nova notificação
+    const notification = document.createElement('div');
+    notification.id = 'global-notification';
+    notification.style.cssText = `
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        padding: 15px 20px;
+        border-radius: 5px;
+        color: white;
+        z-index: 10000;
+        font-weight: 500;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        transition: all 0.3s ease;
+        max-width: 400px;
+    `;
+    
+    notification.style.backgroundColor = type === 'success' ? '#23d160' : '#ff3860';
+    notification.textContent = message;
+    
+    document.body.appendChild(notification);
+    
+    // Remove após 5 segundos
+    setTimeout(() => {
+        if (notification.parentNode) {
+            notification.style.opacity = '0';
+            setTimeout(() => notification.remove(), 300);
+        }
+    }, 5000);
+}
+
+// ==================== INICIALIZAÇÃO ====================
+// Criar usuários iniciais se não existirem
+function initializeAuth() {
+    const users = getUsers();
+    
+    if (users.length === 0) {
+        const initialUsers = [
+            {
+                id: 1,
+                name: "Administrador",
+                email: "admin@pickupclub.com",
+                password: "admin123", // Em sistema real, isso seria criptografado
+                role: "admin",
+                createdAt: new Date().toISOString()
+            },
+            {
+                id: 2, 
+                name: "Moderador",
+                email: "moderador@pickupclub.com", 
+                password: "moderator123",
+                role: "moderator",
+                createdAt: new Date().toISOString()
+            }
+        ];
+        
+        saveUsers(initialUsers);
+        console.log('Usuários iniciais criados!');
+    }
+}
+
+// Executar inicialização quando a página carregar
+document.addEventListener('DOMContentLoaded', function() {
+    initializeAuth();
+});
+    </script>
+    <script src="utils.js"></script>
+</body>
+</html>

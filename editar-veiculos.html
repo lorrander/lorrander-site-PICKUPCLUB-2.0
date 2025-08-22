@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editar Veículos - PickupClub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --preto: #000000;
+            --preto-cinza: #1a1a1a;
+            --cinza-escuro: #333333;
+            --cinza-claro: #cccccc;
+            --branco: #ffffff;
+            --destaque: #ffcc00; /* Alterado de laranja para amarelo */
+            --destaque-hover: #e6b800; /* Tom mais escuro de amarelo */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--preto);
+            color: var(--branco);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background-color: var(--preto-cinza);
+            padding: 15px 0;
+            border-bottom: 1px solid var(--cinza-escuro);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--destaque);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--preto);
+        }
+
+        .logo-text {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--destaque);
+        }
+
+        .admin-text {
+            font-size: 12px;
+            color: var(--cinza-claro);
+            letter-spacing: 1px;
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-welcome {
+            color: var(--cinza-claro);
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background-color: var(--destaque);
+            color: var(--preto);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--destaque-hover);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--destaque);
+            color: var(--destaque);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--destaque);
+            color: var(--preto);
+        }
+
+        .page-title {
+            background: linear-gradient(135deg, var(--preto-cinza) 0%, var(--preto) 100%);
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        .page-title h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: var(--destaque);
+        }
+
+        .page-title p {
+            color: var(--cinza-claro);
+            font-size: 1.1rem;
+        }
+
+        .filters {
+            background: var(--preto-cinza);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .filters select, 
+        .filters input {
+            padding: 10px;
+            border: 1px solid var(--cinza-escuro);
+            border-radius: 5px;
+            background: var(--preto);
+            color: var(--branco);
+        }
+
+        .vehicles-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            color: var(--branco);
+        }
+        
+        .vehicles-table th,
+        .vehicles-table td {
+            padding: 12px;
+            text-align: left;
+            border: 1px solid var(--cinza-escuro);
+        }
+        
+        .vehicles-table th {
+            background-color: var(--preto-cinza);
+            color: var(--destaque);
+            font-weight: 600;
+        }
+        
+        .vehicles-table tr:nth-child(even) {
+            background-color: var(--preto);
+        }
+        
+        .vehicles-table tr:hover {
+            background-color: var(--cinza-escuro);
+        }
+        
+        .no-vehicles {
+            color: var(--cinza-claro);
+            text-align: center;
+            padding: 20px;
+            font-style: italic;
+        }
+
+        .btn-icon {
+            background: var(--preto-cinza);
+            border: none;
+            color: var(--cinza-claro);
+            padding: 8px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-right: 5px;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-icon:hover {
+            background: var(--destaque);
+            color: var(--preto);
+        }
+        
+        .btn-danger:hover {
+            background: #e74c3c;
+            color: white;
+        }
+
+        .status-badge {
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .status-active {
+            background-color: #27ae60;
+            color: white;
+        }
+
+        .status-inactive {
+            background-color: #e74c3c;
+            color: white;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: var(--preto-cinza);
+            border-radius: 10px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            padding: 20px;
+            border-bottom: 1px solid var(--cinza-escuro);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h2 {
+            color: var(--destaque);
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: var(--cinza-claro);
+            cursor: pointer;
+        }
+
+        .close-modal:hover {
+            color: var(--destaque);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            padding: 0 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--cinza-claro);
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--cinza-escuro);
+            border-radius: 5px;
+            background: var(--preto);
+            color: var(--branco);
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .form-actions {
+            padding: 20px;
+            text-align: right;
+            border-top: 1px solid var(--cinza-escuro);
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 20px;
+            border-radius: 5px;
+            color: white;
+            z-index: 1000;
+            opacity: 0;
+            transform: translateY(-20px);
+            transition: all 0.3s ease;
+        }
+
+        .notification.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .notification.success {
+            background: #27ae60;
+        }
+
+        .notification.error {
+            background: #e74c3c;
+        }
+
+        .notification.info {
+            background: #3498db;
+        }
+
+        footer {
+            background: var(--preto-cinza);
+            padding: 50px 0 20px;
+            margin-top: 50px;
+            border-top: 1px solid var(--cinza-escuro);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .footer-column h3 {
+            color: var(--destaque);
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+
+        .footer-column p {
+            color: var(--cinza-claro);
+            margin-bottom: 20px;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a,
+        .footer-links li {
+            color: var(--cinza-claro);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--destaque);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-links a {
+            color: var(--cinza-claro);
+            font-size: 1.2rem;
+            transition: color 0.3s ease;
+        }
+
+        .social-links a:hover {
+            color: var(--destaque);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid var(--cinza-escuro);
+            color: var(--cinza-claro);
+        }
+
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .user-menu {
+                flex-direction: column;
+            }
+            
+            .vehicles-table {
+                display: block;
+                overflow-x: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <div class="logo-icon">P</div>
+                <div>
+                    <div class="logo-text">PICKUPCLUB</div>
+                    <div class="admin-text">EDIÇÃO DE VEÍCULOS</div>
+                </div>
+            </div>
+            <div class="user-menu">
+                <span class="user-welcome">Bem-vindo, <strong id="adminName">Administrador</strong></span>
+                <a href="area-admin.html" class="btn btn-outline">Voltar ao Painel</a>
+                <button class="btn btn-primary" onclick="logout()">Sair</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Title -->
+    <section class="page-title">
+        <div class="container">
+            <h1>EDITAR VEÍCULOS</h1>
+            <p>Gerencie os veículos do catálogo</p>
+        </div>
+    </section>
+
+    <!-- Filtros -->
+    <section class="container">
+        <div class="filters">
+            <div>
+                <label for="statusFilter">Filtrar por status:</label>
+                <select id="statusFilter" onchange="filterVehicles()">
+                    <option value="all">Todos</option>
+                    <option value="active">Ativos</option>
+                    <option value="inactive">Inativos</option>
+                </select>
+            </div>
+            <div>
+                <label for="search">Pesquisar:</label>
+                <input type="text" id="search" placeholder="Placa, modelo, marca..." onkeyup="filterVehicles()">
+            </div>
+            <button class="btn btn-primary" onclick="clearFilters()">
+                <i class="fas fa-sync-alt"></i> Limpar Filtros
+            </button>
+        </div>
+    </section>
+
+    <!-- Tabela de Veículos -->
+    <section class="container">
+        <div id="vehiclesTableContainer"></div>
+    </section>
+
+    <!-- Modal de Edição -->
+    <div id="editVehicleModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Editar Veículo</h2>
+                <button class="close-modal" onclick="closeModal('editVehicleModal')">&times;</button>
+            </div>
+            
+            <form id="editVehicleForm">
+                <input type="hidden" id="editVehicleId">
+                
+                <div class="form-group">
+                    <label for="editPlaca">Placa do Veículo</label>
+                    <input type="text" id="editPlaca" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="editMarca">Marca</label>
+                    <input type="text" id="editMarca" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="editModelo">Modelo</label>
+                    <input type="text" id="editModelo" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="editAno">Ano (Fabricação/Modelo)</label>
+                    <input type="text" id="editAno" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="editCor">Cor</label>
+                    <input type="text" id="editCor" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="editPreco">Preço (R$)</label>
+                    <input type="number" id="editPreco" step="0.01" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="editStatus">Status do Anúncio</label>
+                    <select id="editStatus" required>
+                        <option value="active">Ativo</option>
+                        <option value="inactive">Inativo</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="editDescricao">Descrição</label>
+                    <textarea id="editDescricao" rows="4"></textarea>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="button" class="btn btn-outline" onclick="closeModal('editVehicleModal')">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Salvar Alterações</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div id="notification" class="notification"></div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <h3>PICKUPCLUB</h3>
+                    <p>A maior seleção de carros em um só lugar.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Modelos</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Ford Ranger Raptor</a></li>
+                        <li><a href="#">Toyota Hilux GR-S</a></li>
+                        <li><a href="#">Chevrolet S10 Midnight</a></li>
+                        <li><a href="#">RAM 1500 TRX</a></li>
+                        <li><a href="#">Volkswagen Amarok V6</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Links Rápidos</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="#">Sobre Nós</a></li>
+                        <li><a href="#">Planos de Assinatura</a></li>
+                        <li><a href="#">Contato</a></li>
+                        <li><a href="#">Suporte</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contato</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-map-marker-alt"></i> Av. Paulista, 1000, São Paulo</li>
+                        <li><i class="fas fa-phone"></i> (11) 9999-9999</li>
+                        <li><i class="fas fa-envelope"></i> contato@pickupclub.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 PickupClub - Todos os direitos reservados</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Dados iniciais para demonstração
+        let vehicles = JSON.parse(localStorage.getItem('admin_vehicles')) || [];
+        
+        // Inicialização
+        document.addEventListener('DOMContentLoaded', function() {
+            renderVehiclesTable();
+            
+            // Configurar formulário de edição
+            document.getElementById('editVehicleForm').addEventListener('submit', saveVehicleChanges);
+        });
+        
+        // Função para renderizar a tabela de veículos
+        function renderVehiclesTable() {
+            const container = document.getElementById('vehiclesTableContainer');
+            
+            if (vehicles.length === 0) {
+                container.innerHTML = '<p class="no-vehicles">Nenhum veículo cadastrado.</p>';
+                return;
+            }
+            
+            let tableHTML = `
+                <table class="vehicles-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Marca/Modelo</th>
+                            <th>Ano</th>
+                            <th>Cor</th>
+                            <th>Placa</th>
+                            <th>Preço</th>
+                            <th>Status</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+            `;
+            
+            vehicles.forEach(vehicle => {
+                // Verificar se o veículo tem um status, se não, define como ativo
+                if (vehicle.status === undefined) {
+                    vehicle.status = 'active';
+                }
+                
+                tableHTML += `
+                    <tr>
+                        <td>${vehicle.id}</td>
+                        <td>${vehicle.marcaDisplay} ${vehicle.modeloDisplay}</td>
+                        <td>${vehicle.anoFabricacao}/${vehicle.anoModelo}</td>
+                        <td>${vehicle.cor}</td>
+                        <td>${vehicle.placa}</td>
+                        <td>${vehicle.precoFormatado}</td>
+                        <td><span class="status-badge ${vehicle.status === 'active' ? 'status-active' : 'status-inactive'}">${vehicle.status === 'active' ? 'Ativo' : 'Inativo'}</span></td>
+                        <td>
+                            <button class="btn-icon" onclick="toggleStatus(${vehicle.id})" title="${vehicle.status === 'active' ? 'Inativar' : 'Ativar'}">
+                                <i class="fas ${vehicle.status === 'active' ? 'fa-eye-slash' : 'fa-eye'}"></i>
+                            </button>
+                            <button class="btn-icon" onclick="editVehicle(${vehicle.id})" title="Editar">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="btn-icon btn-danger" onclick="deleteVehicle(${vehicle.id})" title="Excluir">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            });
+            
+            tableHTML += `
+                    </tbody>
+                </table>
+            `;
+            
+            container.innerHTML = tableHTML;
+        }
+        
+        // Função para filtrar veículos
+        function filterVehicles() {
+            const statusFilter = document.getElementById('statusFilter').value;
+            const searchText = document.getElementById('search').value.toLowerCase();
+            
+            let filteredVehicles = vehicles;
+            
+            // Aplicar filtro de status
+            if (statusFilter !== 'all') {
+                filteredVehicles = filteredVehicles.filter(vehicle => {
+                    if (vehicle.status === undefined) vehicle.status = 'active';
+                    return vehicle.status === statusFilter;
+                });
+            }
+            
+            // Aplicar filtro de pesquisa
+            if (searchText) {
+                filteredVehicles = filteredVehicles.filter(vehicle => 
+                    vehicle.placa.toLowerCase().includes(searchText) ||
+                    vehicle.marcaDisplay.toLowerCase().includes(searchText) ||
+                    vehicle.modeloDisplay.toLowerCase().includes(searchText) ||
+                    vehicle.cor.toLowerCase().includes(searchText)
+                );
+            }
+            
+            // Renderizar a tabela com os veículos filtrados
+            renderFilteredVehiclesTable(filteredVehicles);
+        }
+        
+        // Função para renderizar a tabela com veículos filtrados
+        function renderFilteredVehiclesTable(filteredVehicles) {
+            const container = document.getElementById('vehiclesTableContainer');
+            
+            if (filteredVehicles.length === 0) {
+                container.innerHTML = '<p class="no-vehicles">Nenhum veículo encontrado com os filtros aplicados.</p>';
+                return;
+            }
+            
+            let tableHTML = `
+                <table class="vehicles-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Marca/Modelo</th>
+                            <th>Ano</th>
+                            <th>Cor</th>
+                            <th>Placa</th>
+                            <th>Preço</th>
+                            <th>Status</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+            `;
+            
+            filteredVehicles.forEach(vehicle => {
+                tableHTML += `
+                    <tr>
+                        <td>${vehicle.id}</td>
+                        <td>${vehicle.marcaDisplay} ${vehicle.modeloDisplay}</td>
+                        <td>${vehicle.anoFabricacao}/${vehicle.anoModelo}</td>
+                        <td>${vehicle.cor}</td>
+                        <td>${vehicle.placa}</td>
+                        <td>${vehicle.precoFormatado}</td>
+                        <td><span class="status-badge ${vehicle.status === 'active' ? 'status-active' : 'status-inactive'}">${vehicle.status === 'active' ? 'Ativo' : 'Inativo'}</span></td>
+                        <td>
+                            <button class="btn-icon" onclick="toggleStatus(${vehicle.id})" title="${vehicle.status === 'active' ? 'Inativar' : 'Ativar'}">
+                                <i class="fas ${vehicle.status === 'active' ? 'fa-eye-slash' : 'fa-eye'}"></i>
+                            </button>
+                            <button class="btn-icon" onclick="editVehicle(${vehicle.id})" title="Editar">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="btn-icon btn-danger" onclick="deleteVehicle(${vehicle.id})" title="Excluir">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            });
+            
+            tableHTML += `
+                    </tbody>
+                </table>
+            `;
+            
+            container.innerHTML = tableHTML;
+        }
+        
+        // Função para limpar filtros
+        function clearFilters() {
+            document.getElementById('statusFilter').value = 'all';
+            document.getElementById('search').value = '';
+            renderVehiclesTable();
+        }
+        
+        // Função para alternar status (ativo/inativo)
+        function toggleStatus(id) {
+            const vehicleIndex = vehicles.findIndex(vehicle => vehicle.id === id);
+            if (vehicleIndex !== -1) {
+                vehicles[vehicleIndex].status = vehicles[vehicleIndex].status === 'active' ? 'inactive' : 'active';
+                localStorage.setItem('admin_vehicles', JSON.stringify(vehicles));
+                
+                // Atualizar também no catálogo
+                let catalogVehicles = JSON.parse(localStorage.getItem('catalog_vehicles')) || [];
+                const catalogIndex = catalogVehicles.findIndex(vehicle => vehicle.id === id);
+                if (catalogIndex !== -1) {
+                    catalogVehicles[catalogIndex].status = vehicles[vehicleIndex].status;
+                    localStorage.setItem('catalog_vehicles', JSON.stringify(catalogVehicles));
+                }
+                
+                showNotification('Status do veículo atualizado com sucesso!', 'success');
+                renderVehiclesTable();
+            }
+        }
+        
+        // Função para editar veículo
+        function editVehicle(id) {
+            const vehicle = vehicles.find(v => v.id === id);
+            if (vehicle) {
+                document.getElementById('editVehicleId').value = vehicle.id;
+                document.getElementById('editPlaca').value = vehicle.placa;
+                document.getElementById('editMarca').value = vehicle.marcaDisplay;
+                document.getElementById('editModelo').value = vehicle.modeloDisplay;
+                document.getElementById('editAno').value = `${vehicle.anoFabricacao}/${vehicle.anoModelo}`;
+                document.getElementById('editCor').value = vehicle.cor;
+                document.getElementById('editPreco').value = vehicle.preco;
+                document.getElementById('editStatus').value = vehicle.status || 'active';
+                document.getElementById('editDescricao').value = vehicle.descricao || '';
+                
+                document.getElementById('editVehicleModal').style.display = 'flex';
+            }
+        }
+        
+        // Função para salvar alterações do veículo
+        function saveVehicleChanges(e) {
+            e.preventDefault();
+            
+            const id = parseInt(document.getElementById('editVehicleId').value);
+            const placa = document.getElementById('editPlaca').value;
+            const marcaDisplay = document.getElementById('editMarca').value;
+            const modeloDisplay = document.getElementById('editModelo').value;
+            const ano = document.getElementById('editAno').value.split('/');
+            const cor = document.getElementById('editCor').value;
+            const preco = parseFloat(document.getElementById('editPreco').value);
+            const status = document.getElementById('editStatus').value;
+            const descricao = document.getElementById('editDescricao').value;
+            
+            const vehicleIndex = vehicles.findIndex(vehicle => vehicle.id === id);
+            if (vehicleIndex !== -1) {
+                // Atualizar veículo
+                vehicles[vehicleIndex].placa = placa;
+                vehicles[vehicleIndex].marcaDisplay = marcaDisplay;
+                vehicles[vehicleIndex].modeloDisplay = modeloDisplay;
+                vehicles[vehicleIndex].anoFabricacao = parseInt(ano[0]);
+                vehicles[vehicleIndex].anoModelo = parseInt(ano[1]);
+                vehicles[vehicleIndex].cor = cor;
+                vehicles[vehicleIndex].preco = preco;
+                vehicles[vehicleIndex].precoFormatado = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(preco);
+                vehicles[vehicleIndex].status = status;
+                vehicles[vehicleIndex].descricao = descricao;
+                
+                // Atualizar também no catálogo
+                let catalogVehicles = JSON.parse(localStorage.getItem('catalog_vehicles')) || [];
+                const catalogIndex = catalogVehicles.findIndex(vehicle => vehicle.id === id);
+                if (catalogIndex !== -1) {
+                    catalogVehicles[catalogIndex] = vehicles[vehicleIndex];
+                    localStorage.setItem('catalog_vehicles', JSON.stringify(catalogVehicles));
+                }
+                
+                localStorage.setItem('admin_vehicles', JSON.stringify(vehicles));
+                
+                closeModal('editVehicleModal');
+                showNotification('Veículo atualizado com sucesso!', 'success');
+                renderVehiclesTable();
+            }
+        }
+        
+        // Função para excluir veículo
+        function deleteVehicle(id) {
+            if (confirm('Tem certeza que deseja excluir este veículo?')) {
+                // Remover do array de veículos
+                vehicles = vehicles.filter(vehicle => vehicle.id !== id);
+                localStorage.setItem('admin_vehicles', JSON.stringify(vehicles));
+                
+                // Remover também do catálogo
+                let catalogVehicles = JSON.parse(localStorage.getItem('catalog_vehicles')) || [];
+                catalogVehicles = catalogVehicles.filter(vehicle => vehicle.id !== id);
+                localStorage.setItem('catalog_vehicles', JSON.stringify(catalogVehicles));
+                
+                showNotification('Veículo excluído com sucesso!', 'success');
+                renderVehiclesTable();
+            }
+        }
+        
+        // Função para fechar modal
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+        
+        // Mostrar notificação
+        function showNotification(message, type) {
+            const notification = document.getElementById('notification');
+            notification.textContent = message;
+            notification.className = `notification ${type}`;
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+        
+        // Logout
+        function logout() {
+            if (confirm('Tem certeza que deseja sair?')) {
+                window.location.href = 'index.html';
+            }
+        }
+    </script>
+</body>
+</html>
